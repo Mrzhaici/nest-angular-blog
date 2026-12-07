@@ -1,0 +1,34 @@
+{
+  "name": "nest-angular-blog",
+  "version": "0.1.0",
+  "description": "nest-angular-blog,My blog website development.",
+  "email": "mr.zhaici@gmail.com",
+  "keywords": [
+    "nest.js",
+    "angular",
+    "blog"
+  ],
+  "homepage": "https://github.com/Mrzhaici/nest-angular-blog#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mrzhaici/nest-angular-blog.git"
+  },
+  "license": "MIT",
+  "author": "Mrzhai",
+  "workspaces": [
+    "backend",
+    "blog-web"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "start": "concurrently \"npm run -w blog-server start\" \"npm run -w blog-web start\"",
+    "start:server": "npm run -w blog-server start",
+    "start:web": "npm run -w blog-web start",
+    "build": "concurrently \"npm run -w blog-server build\" \"npm run -w blog-web build\"",
+    "build:server": "npm run -w blog-server build",
+    "build:web": "npm run -w blog-web build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
