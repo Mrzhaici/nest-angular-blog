@@ -1,13 +1,17 @@
 import { booleanAttribute, Component, computed, contentChildren, CUSTOM_ELEMENTS_SCHEMA, inject, Injectable, input, linkedSignal, numberAttribute, resource, Signal, signal, WritableSignal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
 
 
 @Component({
   selector: 'blog-root',
-  imports: [TranslocoPipe],
-  templateUrl: './app.html',
-  styleUrl: './app.less',
+  imports: [RouterOutlet],
+  template: `<div>
+    <router-outlet />
+    </div>`,
+  styles: `div { 
+    max-width: 78.75rem;
+    margin: 0 auto;
+    }`
 })
 export class App {
 
