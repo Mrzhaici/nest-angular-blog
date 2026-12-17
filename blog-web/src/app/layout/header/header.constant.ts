@@ -1,30 +1,36 @@
 
 export interface NavListType {
-  navName: string,
-  navRoute: string
+  label: string,
+  navRoute: string,
+  active: boolean,
   "children"?: NavListType[]
 }
 
 
 export const navListObj: NavListType[] = [
   {
-    navName: "blog.home",
-    navRoute: 'home'
+    label: "blog.home",
+    navRoute: 'home',
+    active: false
   },
   {
-    navName: "blog.article",
-    navRoute: 'article'
+    label: "blog.article",
+    navRoute: 'article',
+    active: false
   },
   {
-    navName: "blog.technology",
-    navRoute: 'technology'
+    label: "blog.photography",
+    navRoute: 'photography',
+    active: false
   },
   {
-    navName: "blog.photography",
-    navRoute: 'photography'
+    label: "blog.message",
+    navRoute: 'message',
+    active: false
   },
   {
-    navName: "blog.management",
-    navRoute: 'management'
+    label: "blog.management",
+    navRoute: 'management',
+    active: false
   },
 ]

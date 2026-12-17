@@ -1,28 +1,49 @@
-import { booleanAttribute, Component, computed, contentChildren, CUSTOM_ELEMENTS_SCHEMA, inject, Injectable, input, linkedSignal, numberAttribute, resource, Signal, signal, WritableSignal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map, of, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Title } from "@angular/platform-browser";
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'blog-root',
   imports: [RouterOutlet],
-  template: `<div>
-    <router-outlet />
-    </div>`,
-  styles: `div { 
-    max-width: 78.75rem;
-    margin: 0 auto;
-    }`
+  template: `
+  <div class="h-dvh bg-[#f4f2ee]">
+      <router-outlet />
+  </div>
+  <!-- bg-[oklch(98.7%_0.026_102.212)] -->
+`,
 })
 export class App {
 
-  widthPx = input('', { transform: this.appendPx });
+  private router: Router = inject(Router);
 
-  disabled = input(false, { transform: booleanAttribute });
-  value = input(0, { transform: numberAttribute });
+  private translocoService: TranslocoService = inject(TranslocoService);
 
-  appendPx(value: number): string {
-    return `${value}px`;
+  private title: Title = inject(Title);
+
+  constructor() {
+
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      // 每次路由结束，取出当前最深路由的 title key
+      map(() => {
+        let snapshot = this.router.routerState.snapshot.root;
+        while (snapshot.firstChild) {
+          snapshot = snapshot.firstChild;
+        }
+        return snapshot.data['title'] as string | undefined;
+      }),
+      // 切换 key 时，自动切换对应的翻译流
+      switchMap((key) => key ? this.translocoService.selectTranslate(key) : of('')),
+      takeUntilDestroyed()
+    ).subscribe({
+      next: (result) => {
+        this.title.setTitle(result);
+      }
+    });
   }
-  // toggle = contentChildren(CustomToggle, {descendants: true});
+
 
 }

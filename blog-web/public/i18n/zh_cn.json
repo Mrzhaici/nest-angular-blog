@@ -1,9 +1,16 @@
 {
   "blog.home": "首页",
+  "blog.home.title": "tianxu·首页",
   "blog.about": "关于",
+  "blog.about.title": "tianxu·关于",
   "blog.article": "文章",
+  "blog.article.title": "tianxu·文章",
   "blog.photography": "摄影",
+  "blog.photography.title": "tianxu·摄影",
   "blog.development": "开发",
   "blog.technology": "技术",
-  "blog.management": "后台"
+  "blog.message": "留言",
+  "blog.message.title": "tianxu·留言",
+  "blog.management": "后台",
+  "blog.author.address": "中国·怀化"
 }
