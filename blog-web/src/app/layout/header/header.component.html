@@ -1,12 +1,14 @@
-<!-- <div class="bg-sky-50 flex justify-center sticky top-0 z-50 h-16 bg-linear-to-b from-transparent to-[rgba(255,255,255,0.95)]">
-  <header class="h-16 flex flex-row w-full max-w-360">
-    <div class="h-full grow-2">
-      <svg (click)="navOnClick('home')" class="w-32 pl-5 cursor-pointer" version="1.1"
+<div class="bg-sky-50 sticky top-0 z-50 h-16 bg-linear-to-b from-transparent to-[rgba(255,255,255,0.95)]">
+  <header class="mx-auto flex h-17 w-[min(1180px,calc(100%-48px))]
+               items-center gap-7 max-sm:w-[calc(100%-32px)]">
+    <div>
+      <svg (click)="navOnClick('home')" class="w-32 cursor-pointer font-excalifont" version="1.1"
         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258.8160071494027 131.14668622540734" height="100%">
         <g transform="translate(18.853148579009712 34.160879101923626) rotate(0 112.6411957625291 43.492903561741855)">
-          <text x="0" y="61.307596860631335" font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
-            font-size="69.58864569878699px" fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
-            dominant-baseline="alphabetic">tian·xu</text></g>
+          <text x="0" y="61.307596860631335"
+            font-size="69.58864569878699px" fill="#1e1e1e" text-anchor="start" direction="ltr"
+            dominant-baseline="alphabetic">tian·xu</text>
+        </g>
         <g stroke-linecap="round">
           <g transform="translate(10.899719895794988 37.04939064301061) rotate(0 50.4440346035077 -8.906188238725093)"
             fill-rule="evenodd">
@@ -18,7 +20,6 @@
               stroke="#1971c2" stroke-width="1" fill="none"></path>
           </g>
         </g>
-        <mask></mask>
         <g stroke-linecap="round">
           <g transform="translate(247.1528795371546 26.135521855229968) rotate(0 -49.16254007802303 -2.285850252811997)"
             fill-rule="evenodd">
@@ -33,170 +34,113 @@
       </svg>
     </div>
 
-    <div class="h-full grow-6">
-      <nav class="h-full">
-        <ul class="h-full flex justify-end">
-          @for (item of navList; track $index) {
-          <li class="px-2 flex items-center justify-center" onclick="">
-            <button class="px-4 py-1 text-lg font-['SimSun'] cursor-pointer" [class]="navIsctivatedName() !== item?.navRoute ?  
-            'hover:bg-olive-50 rounded-2xl hover:text-lime-500' : 
-            'bg-olive-50 shadow-sm rounded-2xl text-lime-500'" (click)="navOnClick(item.navRoute)">
-              {{item?.navName | transloco}}
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-</div> -->
-
-
-<header>
-      <div
-        
-      >
-        <!-- Logo -->
-        <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight">
-          <span
-            class="grid h-8 w-8 place-items-center rounded-[10px]
-                   bg-linear-to-br from-[#2f6bff] to-[#7b5cff]
-                   text-sm font-extrabold text-white
-                   shadow-[0_6px_14px_-6px_rgba(47,107,255,.7)]"
-          >CY</span>
-          <span class="text-base text-[#0f172a] dark:text-[#e9eef7]">
-            陈屿<em class="ml-1.5 text-xs font-normal not-italic text-[#98a1b3]">/ blog</em>
-          </span>
-        </a>
-
-        <!-- 桌面导航 -->
-        <nav class="ml-2 hidden items-center gap-1 md:flex">
-          @for (item of navList; track $index) {
-            @if (item.active) {
-              <a
-                [href]="item.navRoute"
-                class="relative rounded-[10px] px-3.5 py-2 text-sm font-semibold
-                       text-[#0f172a] dark:text-[#e9eef7]
-                       after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5
+    <nav class="ml-2 hidden items-center gap-1 md:flex">
+      <ul class="h-full flex justify-end">
+        @for (item of navList; track $index) {
+        @if (item.active) {
+        <li>
+          <button class="px-5 py-2 text-base font-['SimSun'] cursor-pointer
+                      hover:bg-white hover:text-[#0f172a] transition-colors
+                        rounded-[10px] text-[#5b6478]
+                        relative after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5
                        after:h-0.5 after:rounded-full
-                       after:bg-gradient-to-r after:from-[#2f6bff] after:to-[#7b5cff]"
-              >{{ item.label | transloco}}</a>
-            } @else {
-              <a
-                [href]="item.navRoute"
-                class="rounded-[10px] px-3.5 py-2 text-sm text-[#5b6478]
-                       transition-colors hover:bg-white hover:text-[#0f172a]
-                       dark:text-[#9aa7bd] dark:hover:bg-[#141a23]
-                       dark:hover:text-[#e9eef7]"
-              >{{ item.label }}</a>
-            }
-          }
-        </nav>
+                       after:bg-linear-to-r after:from-[#2f6bff] after:to-[#7b5cff]
+                    " (click)="navOnClick(item.navRoute)">
+            {{item?.label | transloco}}
+          </button>
+        </li>
+        }@else {
+        <li>
+          <button class="px-5 py-2 text-base font-['SimSun'] cursor-pointer
+                    hover:bg-white hover:text-[#0f172a] transition-colors
+                    rounded-[10px] text-[#5b6478]
+                    " (click)="navOnClick(item.navRoute)">
+            {{item?.label | transloco}}
+          </button>
+        </li>
+        }
+        }
+      </ul>
+    </nav>
 
-        <!-- 右侧操作区 -->
-        <div class="ml-auto flex items-center gap-2.5">
-          <!-- 搜索 -->
-          <label
-            class="hidden h-[38px] w-[176px] items-center gap-2 rounded-[11px]
-                   border border-[#e9ecf2] bg-white px-3 transition
-                   focus-within:border-[#7aa2ff]
-                   focus-within:shadow-[0_0_0_3px_#eaf0ff]
-                   lg:flex dark:border-[#222b39] dark:bg-[#141a23]
-                   dark:focus-within:shadow-[0_0_0_3px_rgba(111,151,255,.15)]"
-          >
-            <svg class="shrink-0 opacity-45" width="15" height="15" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="2.2"
-                 stroke-linecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              type="search" placeholder="搜索文章…"
-              class="w-full border-none bg-transparent text-[13.5px] text-[#0f172a]
-                     outline-none placeholder:text-[#98a1b3]
-                     dark:text-[#e9eef7] dark:placeholder:text-[#6c7891]"
-            />
-          </label>
+    <div class="ml-auto flex items-center gap-2.5">
 
-          <!-- 主题切换 -->
-          <button
-            type="button" (click)="toggleTheme()" aria-label="切换主题"
-            class="grid h-[38px] w-[38px] place-items-center rounded-[11px]
+      <!-- 主题切换 -->
+      <!-- <button type="button" (click)="toggleTheme()" aria-label="切换主题" class="grid h-9.5 w-9.5 place-items-center rounded-[11px]
                    border border-[#e9ecf2] bg-white text-[#5b6478]
                    transition hover:-translate-y-px hover:text-[#0f172a]
                    dark:border-[#222b39] dark:bg-[#141a23] dark:text-[#9aa7bd]
-                   dark:hover:text-[#e9eef7]"
-          >
-            @if (isDark()) {
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                   stroke-linejoin="round">
-                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
-              </svg>
-            } @else {
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2
+                   dark:hover:text-[#e9eef7]">
+        @if (isDark()) {
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+        </svg>
+        } @else {
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2
                          M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4
                          M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" />
-              </svg>
-            }
-          </button>
+        </svg>
+        }
+      </button> -->
 
-          <!-- 订阅 CTA -->
-          <a
-            href="#subscribe"
-            class="hidden h-[38px] items-center gap-2 rounded-[11px]
-                   bg-gradient-to-br from-[#2f6bff] to-[#5a63f0] px-4
+      <!-- 订阅 CTA -->
+      <a class="inline-flex h-9.5 items-center gap-2 rounded-[11px]
+                   bg-linear-to-br from-[#2f6bff] to-[#5a63f0] px-4
                    text-[13.5px] font-semibold text-white
                    shadow-[0_8px_18px_-10px_rgba(47,107,255,.9)]
-                   transition hover:-translate-y-px sm:inline-flex"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2.2"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 6h16v12H4z" />
-              <path d="M4 7l8 6 8-6" />
-            </svg>
-            订阅
-          </a>
+                   transition hover:-translate-y-px sm:inline-flex cursor-pointer">
+        <svg class="hidden h-3.5 w-3.5 shrink-0 sm:block" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16v12H4z" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+        {{"blog.subscribe" | transloco}}
+      </a>
+      <a class="inline-flex h-9.5 items-center gap-2 rounded-[11px]
+                   bg-linear-to-br from-[#2f6bff] to-[#5a63f0] px-4
+                   text-[13.5px] font-semibold text-white
+                   shadow-[0_8px_18px_-10px_rgba(47,107,255,.9)]
+                   transition hover:-translate-y-px sm:inline-flex cursor-pointer">
 
-          <!-- 移动端汉堡 -->
-          <button
-            type="button" (click)="toggleMenu()" aria-label="菜单"
-            class="grid h-[38px] w-[38px] place-items-center rounded-[11px]
+        <svg class="hidden h-3.5 w-3.5 shrink-0 sm:block" width="14" height="14" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M338.763294 502.000941H77.462588c-35.779765 0-65.054118-29.274353-65.054117-65.054117V175.646118c0-35.779765 29.274353-65.054118 65.054117-65.054118h261.842824c35.779765 0 65.054118 29.274353 65.054117 65.054118v261.842823a65.234824 65.234824 0 0 1-65.596235 64.512zM77.462588 175.646118v261.842823h261.842824V175.646118H77.462588z m645.662118 380.566588c-17.347765 0-33.611294-6.505412-46.08-18.974118L492.182588 352.376471a64.331294 64.331294 0 0 1-18.974117-46.08c0-17.347765 6.505412-33.611294 18.974117-46.08l184.862118-184.862118c12.468706-12.468706 28.732235-18.974118 46.08-18.974118 17.347765 0 33.611294 6.505412 46.08 18.974118l184.862118 184.862118c12.468706 12.468706 18.974118 28.732235 18.974117 46.08 0 17.347765-6.505412 33.611294-18.974117 46.08L769.204706 537.238588a64.331294 64.331294 0 0 1-46.08 18.974118z m0-435.320471L538.262588 305.754353l184.862118 184.862118 184.862118-184.862118-184.862118-184.862118zM338.763294 1017.012706H77.462588c-35.779765 0-65.054118-29.274353-65.054117-65.054118v-261.842823c0-35.779765 29.274353-65.054118 65.054117-65.054118h261.842824c35.779765 0 65.054118 29.274353 65.054117 65.054118v261.842823a65.355294 65.355294 0 0 1-65.596235 65.054118z m-261.300706-326.354824v261.842824h261.842824v-261.842824H77.462588z m776.312471 326.354824H591.932235c-35.779765 0-65.054118-29.274353-65.054117-65.054118v-261.842823c0-35.779765 29.274353-65.054118 65.054117-65.054118h261.842824c35.779765 0 65.054118 29.274353 65.054117 65.054118v261.842823c0 36.321882-28.732235 65.054118-65.054117 65.054118z m-261.300706-326.354824v261.842824h261.842823v-261.842824H592.474353z"
+            fill="#ffffff" p-id="6455"></path>
+        </svg>
+        {{"blog.management" | transloco}}
+      </a>
+
+      <!-- 移动端汉堡 -->
+      <button type="button" (click)="toggleMenu()" aria-label="菜单" class="grid h-[38px] w-[38px] place-items-center rounded-[11px]
                    border border-[#e9ecf2] bg-white text-[#5b6478] md:hidden
-                   dark:border-[#222b39] dark:bg-[#141a23] dark:text-[#9aa7bd]"
-          >
-            @if (menuOpen()) {
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            } @else {
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            }
-          </button>
-        </div>
-      </div>
-
-      <!-- 移动端下拉菜单 -->
-      @if (menuOpen()) {
-        <div
-          class="absolute inset-x-0 top-[68px] border-b border-[#e9ecf2]
+                   dark:border-[#222b39] dark:bg-[#141a23] dark:text-[#9aa7bd]">
+        @if (menuOpen()) {
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+        } @else {
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        }
+      </button>
+    </div>
+    @if (menuOpen()) {
+    <div class="absolute inset-x-0 top-16 border-b border-[#e9ecf2]
                  bg-white px-6 pb-4 pt-2 shadow-2xl md:hidden
-                 dark:border-[#222b39] dark:bg-[#141a23]"
-        >
-          @for (item of navList; track $index) {
-            <a
-              [href]="item.navRoute" (click)="closeMenu()"
-              class="block border-b border-[#e9ecf2] py-3 text-sm text-[#5b6478]
-                     last:border-b-0 dark:border-[#222b39] dark:text-[#9aa7bd]"
-            >{{ item.label }}</a>
-          }
-        </div>
+                 dark:border-[#222b39] dark:bg-[#141a23]">
+      @for (item of navList; track $index) {
+      <a [href]="item.navRoute" (click)="navOnClick(item.navRoute)" class="block border-b border-[#e9ecf2] py-3 text-sm text-[#5b6478]
+                     last:border-b-0 dark:border-[#222b39] dark:text-[#9aa7bd]">{{ item.label | transloco}}</a>
       }
-    </header>
+    </div>
+    }
+  </header>
+</div>

@@ -7,10 +7,25 @@
   "blog.article.title": "tianxu·文章",
   "blog.photography": "摄影",
   "blog.photography.title": "tianxu·摄影",
+
   "blog.development": "开发",
+  "blog.softwar.engineer": "全栈开发工程师",
   "blog.technology": "技术",
   "blog.message": "留言",
   "blog.message.title": "tianxu·留言",
   "blog.management": "后台",
-  "blog.author.address": "中国·怀化"
+  "blog.author.address": "中国·怀化",
+  "blog.portrait": "头像",
+  "blog.subscribe": "订阅",
+  "blog.address.huaihua": "怀化",
+
+  "blog.home.h1": "写代码，也写点 值得留下的东西",
+
+  "blog.name.z": "翟天赐",
+  "blog.email": "邮箱",
+
+  "blog.home.introduce": "全栈开发工程师，日常在 Angular 与 Nest.js 之间来回切换。这里放工程实践里踩过的坑、性能优化笔记，以及一些没什么用但想留住的生活碎片。",
+
+
+  "blog.study.doing": "目前在 Nest.js 与 Angular 开发"
 }

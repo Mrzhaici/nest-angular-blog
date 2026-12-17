@@ -1,10 +1,11 @@
 import { Component } from "@angular/core";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { AsideComponent } from "./aside/aside.component";
+import { HomeIntroComponent } from "./intro/intro.component";
 
 
 
 @Component({
-  imports: [TranslocoPipe],
+  imports: [AsideComponent, HomeIntroComponent],
   selector: "blog-home",
   templateUrl: './home.component.html'
 })

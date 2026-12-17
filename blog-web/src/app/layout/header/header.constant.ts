@@ -28,9 +28,9 @@ export const navListObj: NavListType[] = [
     navRoute: 'message',
     active: false
   },
-  {
+  /* {
     label: "blog.management",
     navRoute: 'management',
     active: false
-  },
+  }, */
 ]

@@ -12,41 +12,35 @@ export class HeaderComponent {
 
   public readonly navList: NavListType[] = navListObj;
 
-  public navIsctivatedName: WritableSignal<string> = signal(this.navList[0]?.navRoute);
+  public menuOpen: WritableSignal<boolean> = signal(false);
 
   private router = inject(Router)
 
   constructor() {
-    const path: string = this.router.url.replace(/^\//, '');
-    this.navIsctivatedName.set(path);
+    const routePath: string = this.router.url.replace(/^\//, '');
+    this.navRouteActive(routePath);
   }
-
-  public navOnClick(navRoute: string): void {
-    if (this.navIsctivatedName() === navRoute || navRoute === this.navList.at(-1)?.navRoute) {
-      return
-    }
-    this.navIsctivatedName.set(navRoute);
-    this.router.navigate([navRoute]);
-  }
-
   
-
-  menuOpen = signal(false);
-  isDark = signal(false);
-
+  private navRouteActive(routePath: string) {
+    this.navList.forEach(item => {
+      if(item.navRoute === routePath) {
+        item.active = true;
+      }else {
+        item.active = false;
+      }
+    })
+  }
+  
+  public navOnClick(navRoute: string): void {
+    this.navRouteActive(navRoute);
+    this.router.navigate([navRoute]);
+    if(this.menuOpen()) {
+      this.menuOpen.set(false);
+    }
+  }
 
   toggleMenu() {
     this.menuOpen.update((v) => !v);
   }
-
-  closeMenu() {
-    this.menuOpen.set(false);
-  }
-
-  toggleTheme() {
-    this.isDark.update((v) => !v);
-    document.documentElement.classList.toggle('dark', this.isDark());
-  }
-
 
 }
