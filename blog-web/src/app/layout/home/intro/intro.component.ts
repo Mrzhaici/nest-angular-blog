@@ -1,6 +1,11 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
+import { Router } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 
+interface introNav {
+  name: string,
+  route: string
+}
 
 @Component({
   selector: 'blog-home-intro',
@@ -8,6 +13,26 @@ import { TranslocoPipe } from "@jsverse/transloco";
   imports: [TranslocoPipe]
 })
 export class HomeIntroComponent {
-stack = ['Angular', 'TypeScript', 'Nest.js', '性能优化'];
+
+  private router: Router = inject(Router);
+
+  public readonly introNavRouteList: introNav[] = [
+    {
+      name: "blog.latest.article" ,
+      route: "article"
+    },
+    {
+      name: "blog.latest.photography" ,
+      route: "photography"
+    }
+  ];
+
+  public toRouteIntro(routeName?: string) {
+    this.introNavRouteList.find((item: introNav) => {
+      if(routeName === item?.route) {
+        this.router.navigate([routeName]).finally(()=> {console.log("OK")});
+      }
+    })
+  }
 
 }

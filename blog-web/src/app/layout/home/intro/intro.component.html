@@ -12,50 +12,35 @@
                  leading-[1.18] tracking-[-0.02em] text-[#0f172a]
                  dark:text-[#e9eef7]"
         >
-          写代码，<br />
-          也写点
+          {{"blog.home.h1" | transloco}} <br />
           <span
             class="bg-linear-to-r from-[#2f6bff] via-[#7b5cff] to-[#ff8a65]
                    bg-clip-text text-transparent"
-          >值得留下的东西</span>
+          >{{"blog.home.h2" | transloco}}</span>
         </h1>
 
         <p
           class="mt-[18px] max-w-[520px] text-[15.5px] leading-[1.85]
                  text-[#5b6478] dark:text-[#9aa7bd]"
         >
-          {{"blog.home.introduce" | transloco}}
+          {{"blog.home.introduce.description" | transloco}}
         </p>
 
-        <div class="mt-[30px] flex flex-wrap gap-3">
-          <a
-            href="#posts"
-            class="inline-flex h-[46px] items-center gap-2 rounded-[13px]
-                   bg-linear-to-br from-[#2f6bff] to-[#5a63f0] px-[22px]
-                   text-[14.5px] font-semibold text-white
-                   shadow-[0_8px_18px_-10px_rgba(47,107,255,.9)]
-                   transition hover:-translate-y-px"
-          >
-            最新文章
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2.2"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h13M13 6l6 6-6 6" />
-            </svg>
-          </a>
-          <a
-            href="#posts"
-            class="inline-flex h-[46px] items-center gap-2 rounded-[13px]
-                   bg-linear-to-br from-[#2f6bff] to-[#5a63f0] px-[22px]
-                   text-[14.5px] font-semibold text-white
-                   shadow-[0_8px_18px_-10px_rgba(47,107,255,.9)]
-                   transition hover:-translate-y-px"
-          >
-            摄影作品
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2.2"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h13M13 6l6 6-6 6" />
-            </svg>
-          </a>
+        <div class="mt-7.5 flex flex-wrap gap-3">
+          @for (item of introNavRouteList; track $index) {
+            <a
+              (click)="toRouteIntro(item?.route)"
+              class="inline-flex h-11.5 items-center gap-2 rounded-[13px] cursor-pointer
+                     bg-linear-to-br from-[#2f6bff] to-[#5a63f0] px-[22px]
+                     text-[14.5px] font-semibold text-white
+                     shadow-[0_8px_18px_-10px_rgba(47,107,255,.9)]"
+            >
+              {{ item?.name | transloco}}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h13M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          }
       </div>

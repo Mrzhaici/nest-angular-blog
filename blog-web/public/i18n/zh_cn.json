@@ -1,31 +1,38 @@
 {
   "blog.home": "首页",
-  "blog.home.title": "tianxu·首页",
+  "blog.home.title": "首页·tianxu",
   "blog.about": "关于",
-  "blog.about.title": "tianxu·关于",
+  "blog.about.title": "关于·tianxu",
   "blog.article": "文章",
-  "blog.article.title": "tianxu·文章",
+  "blog.article.title": "文章·tianxu",
   "blog.photography": "摄影",
-  "blog.photography.title": "tianxu·摄影",
-
+  "blog.photography.title": "摄影·tianxu",
   "blog.development": "开发",
-  "blog.softwar.engineer": "全栈开发工程师",
+  "blog.softwar.engineer": "软件开发工程师",
   "blog.technology": "技术",
   "blog.message": "留言",
   "blog.message.title": "tianxu·留言",
-  "blog.management": "后台",
   "blog.author.address": "中国·怀化",
   "blog.portrait": "头像",
   "blog.subscribe": "订阅",
   "blog.address.huaihua": "怀化",
-
-  "blog.home.h1": "写代码，也写点 值得留下的东西",
-
-  "blog.name.z": "翟天赐",
+  "blog.name.z": "zhaitianci",
   "blog.email": "邮箱",
+  
+  "blog.home.h1": "写代码",
+  "blog.home.h2": "也写点值得留下的东西",
+  "blog.latest.article": "最新文章",
+  "blog.latest.photography": "摄影作品",
+  "blog.home.introduce.description": "失败的软件开发工程师，目前失业，已经进厂上班了，可以没有自由，但是不能没有钱，也是一名摄影爱好者，日常拍照玩摄影，此博客分享软件开发知识、ai、摄影作品，写一点有趣的事，目前后台管理正在开发中，后续可以注册登陆后台管理，开发一些ai工具和agent吗，欢迎各位光临。",
+  "blog.home.article.description": "有多少次，我躺在陌生的屋檐下又逢下雨，想念起家来。     -福克纳",
+  "blog.home.article.all": "全部文章",
+  "blog.study.doing": "目前在 Nest.js 与 Angular 开发",
 
-  "blog.home.introduce": "全栈开发工程师，日常在 Angular 与 Nest.js 之间来回切换。这里放工程实践里踩过的坑、性能优化笔记，以及一些没什么用但想留住的生活碎片。",
-
-
-  "blog.study.doing": "目前在 Nest.js 与 Angular 开发"
+  "blog.management": "后台",
+  "blog.footer.blogroll": "友情链接",
+  "blog.footer.inspirecl": "沿途的风景",
+  "blog.footer.yybb": "AIOVTUE-雪",
+  "blog.footer.fufu520": "fufuの小窝",
+  "blog.footer.mibase": "昭鸢笺",
+  "blog.footer.utility.tool": "学习和工具"
 }

@@ -1,9 +1,11 @@
 import { Component } from "@angular/core";
+import { DevelopingComponent } from "../developing/developing.component";
 
 
 @Component({
   selector: 'blog-article',
-  template: '<p>ArticleComponent-正在开发</p>'
+  template: '<blog-developing content="文章"></blog-developing>',
+    imports: [DevelopingComponent]
 })
 export class ArticleComponent {
 

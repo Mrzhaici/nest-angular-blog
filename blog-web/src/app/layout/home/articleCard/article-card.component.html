@@ -1,0 +1,67 @@
+<div class="mb-20 flex flex-col gap-5">
+
+  <!-- ========== 卡片 1 ========== -->
+  <article class="group grid grid-cols-1 gap-6 rounded-[22px] border border-slate-200/70
+           bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_18px_40px_-28px_rgba(16,24,40,.35)]
+           transition duration-300 hover:-translate-y-0.5
+           hover:border-slate-200 hover:shadow-[0_26px_52px_-28px_rgba(16,24,40,.45)]
+           min-[720px]:grid-cols-[270px_1fr] min-[720px]:gap-7">
+
+    <!-- 左侧封面占位 -->
+    <div class="flex min-h-[180px] items-center justify-center rounded-2xl
+             bg-linear-to-br from-[#e9efff] to-[#d6e1ff]
+             text-[44px] font-extrabold tracking-tight text-[#9db4ef]
+             max-[720px]:min-h-[150px]">
+      Ng
+    </div>
+
+    <!-- 右侧正文 -->
+    <div class="flex min-w-0 flex-col py-1.5 pr-1">
+
+      <!-- 分类 -->
+      <div class="flex items-center gap-2 text-[13px] font-semibold text-blue-600">
+        <span>深度实践</span>
+        <span class="text-slate-300">·</span>
+        <span>Angular</span>
+      </div>
+
+      <!-- 标题 -->
+      <h3 class="mt-2.5 text-[22px] font-bold leading-snug tracking-[-0.01em]
+               text-slate-900 transition-colors group-hover:text-blue-600 cursor-pointer">
+        Angular Signal 实战：把状态管理从服务里搬出来
+      </h3>
+
+      <!-- 摘要：最多两行 -->
+      <p class="mt-2.5 text-[14px] leading-[1.85] text-slate-500
+               [display:-webkit-box] [-webkit-box-orient:vertical]
+               [-webkit-line-clamp:2] overflow-hidden">
+        从 signal / computed / effect 的组合讲起，聊清楚哪些状态该进 store、
+        哪些留在组件里，以及 ToB 项目里跑了两年的分层约定。
+      </p>
+
+      <!-- 元信息：贴底 -->
+      <div class="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-2 pt-5
+                  text-[12.5px] text-slate-400">
+        <span class="flex h-6 w-6 items-center justify-center rounded-lg
+                 bg-linear-to-br from-[#dbe6ff] to-[#ffd9cc]
+                 text-[9px] font-extrabold text-[#3a4a7a]">
+          CY
+        </span>
+        <span class="font-medium text-slate-500">陈屿</span>
+        <span class="h-[3px] w-[3px] rounded-full bg-slate-300"></span>
+        <span>2026-12-12</span>
+        <span class="h-[3px] w-[3px] rounded-full bg-slate-300"></span>
+        <span>12 分钟</span>
+        <span class="h-[3px] w-[3px] rounded-full bg-slate-300"></span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="h-[15px] w-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          318
+        </span>
+      </div>
+    </div>
+  </article>
+</div>

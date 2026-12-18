@@ -1,15 +1,24 @@
-<section
-      class="mx-auto grid w-[min(1180px,calc(100%-48px))]
-             grid-cols-[1.35fr_0.9fr] items-center gap-12
-             pb-11 pt-16
-             max-[900px]:grid-cols-1 max-[900px]:gap-8
-             max-[900px]:py-11 max-sm:w-[calc(100%-32px)]"
-    >
-      <!-- 左：主文案 -->
-      <blog-home-intro></blog-home-intro>
+<div class="mx-auto w-[min(1180px,calc(100%-48px))]
+             max-sm:w-[calc(100%-32px)]">
 
-      <!-- 右：名片卡 -->
-      <div class="w-full max-[900px]:max-w-110">
-        <blog-aside></blog-aside>
-      </div>
-    </section>
+  <section
+    class="grid grid-cols-1 items-start gap-10 py-6
+           max-[900px]:gap-9 max-[900px]:pb-12 max-[900px]:pt-8
+           min-[901px]:grid-cols-[1.35fr_0.9fr] min-[901px]:gap-12
+           min-[901px]:pb-16 min-[901px]:pt-14">
+
+    <blog-home-intro class="block min-w-0"></blog-home-intro>
+
+    <div
+      class="w-full min-w-0
+             max-[900px]:mx-auto max-[900px]:max-w-110
+             min-[901px]:sticky min-[901px]:top-24">
+      <blog-aside class="block"></blog-aside>
+    </div>
+  </section>
+
+  <blog-section-header></blog-section-header>
+
+  <blog-article-card></blog-article-card>
+
+</div>

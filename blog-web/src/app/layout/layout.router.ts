@@ -36,7 +36,7 @@ export const layoutRoutes: Routes = [
       },
       {
         path: 'message',
-        loadComponent: () => import('./about/about.component').then(m => m.AboutComponent),
+        loadComponent: () => import('./message/message.component').then(m => m.MessageComponent),
         data: {
           title: 'blog.message.title'
         }

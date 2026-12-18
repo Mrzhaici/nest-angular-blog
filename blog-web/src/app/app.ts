@@ -9,7 +9,7 @@ import { TranslocoService } from '@jsverse/transloco';
   selector: 'blog-root',
   imports: [RouterOutlet],
   template: `
-  <div class="h-dvh bg-[#f4f5f7]">
+  <div class="min-h-screen bg-cyan-50/20">
       <router-outlet />
   </div>
   <!-- bg-[oklch(98.7%_0.026_102.212)] -->

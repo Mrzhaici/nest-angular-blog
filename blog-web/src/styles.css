@@ -18,4 +18,5 @@
 /* Tailwind 自定义字体 */
 @theme {
   --font-excalifont: "Excalifont", sans-serif;
+  --breakpoint-xs: 10rem;
 }

@@ -1,12 +1,12 @@
 import { Component, computed, inject, OnInit, signal, Signal, WritableSignal } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { navListObj, NavListType } from "./header.constant";
-import { Router } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 
 @Component({
   selector: 'blog-header',
   templateUrl: './header.component.html',
-  imports: [TranslocoPipe]
+  imports: [TranslocoPipe, RouterLink, RouterLinkActive]
 })
 export class HeaderComponent {
 
@@ -17,22 +17,10 @@ export class HeaderComponent {
   private router = inject(Router)
 
   constructor() {
-    const routePath: string = this.router.url.replace(/^\//, '');
-    this.navRouteActive(routePath);
   }
-  
-  private navRouteActive(routePath: string) {
-    this.navList.forEach(item => {
-      if(item.navRoute === routePath) {
-        item.active = true;
-      }else {
-        item.active = false;
-      }
-    })
-  }
+
   
   public navOnClick(navRoute: string): void {
-    this.navRouteActive(navRoute);
     this.router.navigate([navRoute]);
     if(this.menuOpen()) {
       this.menuOpen.set(false);
