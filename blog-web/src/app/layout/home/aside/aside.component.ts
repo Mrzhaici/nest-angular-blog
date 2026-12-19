@@ -1,10 +1,10 @@
 import { Component } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
-import { MusicWidgetComponent } from "./music/music.component";
+// import { MusicWidgetComponent } from "./music/music.component";
 
 
 @Component({
-  imports: [TranslocoPipe, MusicWidgetComponent],
+  imports: [TranslocoPipe],
   selector: "blog-aside",
   templateUrl: "./aside.component.html"
 })

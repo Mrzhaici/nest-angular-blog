@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
+import { BlogrollNavList, ToolNav, ToolStudyNavList } from "./toolLeft.constant";
 
 
 @Component({
@@ -8,5 +9,9 @@ import { TranslocoPipe } from "@jsverse/transloco";
   imports: [TranslocoPipe]
 })
 export class ToolLeftComponent {
+
+  public readonly toolStudyNavList: ToolNav[] = ToolStudyNavList;
+  
+  public readonly blogrollNavList: ToolNav[] = BlogrollNavList;
   
 }

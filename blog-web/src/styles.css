@@ -19,4 +19,7 @@
 @theme {
   --font-excalifont: "Excalifont", sans-serif;
   --breakpoint-xs: 10rem;
+  --color-text-First: #64748b;
+  --color-text-second: #64748b;
+  --color-text-three: #98a1b3;
 }

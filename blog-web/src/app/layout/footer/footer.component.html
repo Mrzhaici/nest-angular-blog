@@ -1,7 +1,24 @@
-<div class="border-t border-gray-200">
-  <footer class="py-8 mx-auto w-[min(1180px,calc(100%-48px))]
-             max-sm:w-[calc(100%-32px)] flex flex-row gap-1 max-h-75">
-    <blog-tool-left class="basis-1/2"></blog-tool-left>
-    <div class="basis-1/2 bg-pink-50/50">01</div>
-  </footer>
-</div>
+<footer class="border-t border-gray-200 bg-linear-to-t from-sky-50 to-white">
+  <div class="mx-auto w-[min(1180px,calc(100%-48px))] max-sm:w-[calc(100%-32px)]">
+    <div class=" grid grid-cols-1 gap-8 py-8 sm:grid-cols-2">
+      <blog-tool-left></blog-tool-left>
+      <blog-footer-blogroll></blog-footer-blogroll>
+    </div>
+    <div class="border-t border-gray-200 py-3 flex justify-between">
+      <div>
+        <span>
+          {{"blog.footer.copyright" | transloco}}
+        </span>
+        <span>
+          {{"blog.footer.copyright" | transloco}}
+        </span>
+      </div>
+      <div>
+        <span>{{"blog.release.time" | transloco}} : </span> 
+        <span>
+          {{operaMs()?.days}} 天 {{operaMs()?.hours}} 小时 {{operaMs()?.minutes}} 分 {{operaMs()?.seconds}} 秒
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
