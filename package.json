@@ -29,6 +29,7 @@
     "build:web": "npm run -w blog-web build"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "npm": ">=11"
   }
 }

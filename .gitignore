@@ -1,2 +1,104 @@
-node_modules
-dist/
+
+# ==========================================
+# Compiled output
+# ==========================================
+
+# Build output
+**/dist/
+**/out-tsc/
+**/bazel-out/
+
+# Temporary files
+**/tmp/
+
+
+# ==========================================
+# Node.js
+# ==========================================
+
+# Dependencies
+**/node_modules/
+
+# NPM / Yarn logs
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+*.log
+
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Sublime Text
+*.sublime-workspace
+
+# Visual Studio Code
+
+# VSCode local history
+**/.history/*
+
+
+# ==========================================
+# Angular
+# ==========================================
+
+# Angular cache
+**/.angular/cache/
+
+# Sass cache
+.sass-cache/
+
+
+# ==========================================
+# Testing and coverage
+# ==========================================
+
+**/coverage/
+testem.log
+__screenshots__/
+
+
+# ==========================================
+# Miscellaneous
+# ==========================================
+
+connect.lock
+libpeerconnection.log
+**/typings/
+
+
+# ==========================================
+# System files
+# ==========================================
+
+.DS_Store
+Thumbs.db
+
+# Windows
+Desktop.ini
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# Environment variables
+# .env
+# .env.*
+# !.env.example
+# !.env.development.example
+# !.env.production.example
