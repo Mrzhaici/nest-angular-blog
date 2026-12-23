@@ -1,0 +1,72 @@
+
+import { AllExceptionsFilter } from "@core/allExceptionsFilter.js";
+import { HelmetMiddleware } from "@core/helmetMiddleware.js";
+import { LoggerMiddleware } from "@core/loggerMiddleware.js";
+import { RequestContextService } from "@core/requestContext.service.js";
+import { TimeoutInterceptor } from "@core/timeoutInterceptor.js";
+import { DynamicModule, Global, MiddlewareConsumer, Module, NestModule, ValidationPipe } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+
+
+@Global()
+@Module({})
+export class CoreModule implements NestModule {
+
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(
+        LoggerMiddleware,
+        HelmetMiddleware,
+      )
+      .forRoutes("*");
+  }
+
+  static forRoot(): DynamicModule {
+    return {
+      module: CoreModule,
+      imports: [
+        // 限制请求频率
+        ThrottlerModule.forRoot({
+          throttlers: [
+            {
+              ttl: 60000,
+              limit: 120,
+            },
+          ],
+        }),
+      ],
+      providers: [
+        RequestContextService,
+        {
+          provide: APP_INTERCEPTOR,
+          useClass: TimeoutInterceptor
+        },
+        {
+          provide: APP_GUARD,
+          useClass: ThrottlerGuard
+        },
+        {
+          provide: APP_FILTER,
+          useClass: AllExceptionsFilter,
+        },
+        {
+          provide: APP_PIPE,
+          useValue: new ValidationPipe({
+            // 自动删除 DTO 未声明的字段
+            whitelist: true,
+            // 出现未声明字段时直接返回 400；开发期建议开启
+            forbidNonWhitelisted: true,
+            // 自动把普通对象转换为 DTO 实例，并做基础类型转换
+            transform: true,
+            transformOptions: {
+              enableImplicitConversion: true,
+              exposeDefaultValues: true
+            },
+          }),
+        },
+      ],
+      exports: [RequestContextService],
+    }
+  }
+}

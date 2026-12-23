@@ -8,8 +8,6 @@
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    // "esModuleInterop": true,
-    // "allowSyntheticDefaultImports": true,
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
@@ -17,12 +15,24 @@
     "incremental": true,
     "skipLibCheck": true,
     "strict": true,
+    "strictNullChecks": true,
     "strictPropertyInitialization": false,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "paths": {
-      "@core/*": ["./src/core/*"],
-      "@common/*": ["./src/common/*"],
-      "@config/*": ["./src/config/*"],
+      "@core/*": [
+        "./src/core/*"
+      ],
+      "@common/*": [
+        "./src/common/*"
+      ],
+      "@config/*": [
+        "./src/config/*"
+      ],
+      "@constant/*": [
+        "./src/constant/*"
+      ],
     }
   }
 }
