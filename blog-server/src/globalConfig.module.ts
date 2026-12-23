@@ -1,5 +1,7 @@
-import { validateEnv } from '@config/app.config.js';
+import { validateEnv } from '@config/env.config.js';
 import { blogDatabase } from '@config/db.config.js';
+import { JwtConfig } from '@config/jwt.config.js';
+import { AuthenticationModule, AuthenticationModuleOptions } from '@nestjs/authentication';
 import { DynamicModule, Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
@@ -20,12 +22,24 @@ export class GlobalConfigModule {
           // 环境专属文件优先，通用 .env 兜底；文件不存在会自动跳过
           envFilePath: [`.env.${nodeEnv}`, '.env'],
 
-          load: [blogDatabase],
+          load: [
+            blogDatabase,
+            JwtConfig
+          ],
           validate: validateEnv,
         }),
+        
         TypeOrmModule.forRootAsync({
           inject: [ConfigService],
-          useFactory: (configService: ConfigService) => configService.getOrThrow<TypeOrmModuleOptions>('blog_db_database'),
+          useFactory: (configService: ConfigService) => 
+            configService.getOrThrow<TypeOrmModuleOptions>('blog_db_database'),
+        }),
+
+        AuthenticationModule.forRootAsync({
+          inject: [ConfigService],
+          useFactory: (configService: ConfigService) => 
+            configService.getOrThrow<AuthenticationModuleOptions>('auth_config'),
+          globalGuard: false,
         })
       ],
 

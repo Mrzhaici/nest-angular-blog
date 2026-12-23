@@ -1,8 +1,8 @@
 
 export enum UesrSex {
-    MALE = "男",
-    FEMALE = "女",
-    UNKNOWN = "未知"
+    MALE = "male",
+    FEMALE = "female",
+    UNKNOWN = "unknown"
 }
 
 export enum UserRole {

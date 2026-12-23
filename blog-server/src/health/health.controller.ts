@@ -1,9 +1,11 @@
+import { Public } from '@nestjs/authentication';
 import { Controller, Get } from '@nestjs/common';
 import { DiskHealthIndicator, HealthCheck, HealthCheckService, MemoryHealthIndicator, TypeOrmHealthIndicator } from '@nestjs/terminus';
 
 /**
  * 健康检查
  */
+@Public()
 @Controller('health')
 export class HealthController {
 

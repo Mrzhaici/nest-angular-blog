@@ -29,6 +29,13 @@ export class User {
   passwordHash: string;
 
   @Column({
+    type: 'varchar',
+    length: 20,
+    comment: '手机号',
+  })
+  phone: string;
+
+  @Column({
     type: "varchar",
     length: 255,
     unique: true
@@ -90,6 +97,12 @@ export class CreateUserDto {
     message: '密码必须包含字母和数字，且不能包含空格',
   })
   passwordHash: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  @Matches(/^1[3-9]\d{9}$/, { message: '手机号格式不正确' })
+  phone?: string;
 
   @IsEmail({}, { message: '邮箱格式不正确' })
   @MaxLength(255, { message: '邮箱长度不能超过 255 个字符' })

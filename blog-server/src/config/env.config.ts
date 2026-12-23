@@ -1,6 +1,5 @@
 import zod from "zod";
 
-
 // 按你 .env 里的实际变量继续增删
 export const envSchema = zod.object({
   NODE_ENV: zod
@@ -17,12 +16,16 @@ export const envSchema = zod.object({
   BLOG_DB_NAME: zod.string().optional(),
   BLOG_DB_CHARSET: zod.string().optional(),
   BLOG_DB_TIMEZONE: zod.string().optional(),
-  BLOG_DB_CONNECTION_LIMIT: zod.number().int().optional(),
-  BLOG_DB_CONNECT_TIMEOUT: zod.number().int().optional(),
-  BLOG_DB_SSL: zod.boolean().optional(),
+  BLOG_DB_CONNECTION_LIMIT: zod.coerce.number().int().optional(),
+  BLOG_DB_CONNECT_TIMEOUT: zod.coerce.number().int().optional(),
+  BLOG_DB_SSL: zod.stringbool().optional(),
 
   BLOG_JWT_SECRET: zod.string().optional(),
   BLOG_JWT_EXPIRES_IN: zod.string().default('2h'),
+
+  BLOG_SESSION_SECRET: zod.string(),
+  BLOG_SESSION_ABSOLUTE_TTL: zod.string().default('7d'),
+  BLOG_SESSION_IDLE_TTL: zod.string().default('2d'),
 });
 
 export type Env = zod.infer<typeof envSchema>;

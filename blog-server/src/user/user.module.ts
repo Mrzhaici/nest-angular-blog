@@ -7,11 +7,11 @@ import { User } from "@constant/user.constant.js";
 
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User])],
+  imports: [
+    TypeOrmModule.forFeature([User])
+  ],
   controllers: [
     UserController
   ]
 })
-export class UserModule {
-
-}
+export class UserModule {}

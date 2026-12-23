@@ -35,8 +35,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const duration: string = new Date().toISOString()
 
     this.logger.error(
-      `[HTTPS] ${requestId} ${request.method} ${request.originalUrl} ` +
-      `${request.statusCode} ${duration}ms`
+      `[HTTPS] ${status} ${request.method} ${request.originalUrl} ${requestId}`
     )
 
     response.status(status).json({
@@ -49,25 +48,18 @@ export class AllExceptionsFilter implements ExceptionFilter {
   }
 
   private resolveError(exception: unknown): { status: number, message: string | string[] } {
+
     if (exception instanceof HttpException) {
-
       const status: number = exception.getStatus();
-      const res: string | object = exception.getResponse();
+      const response = exception.getResponse() as {
+        message?: string | string[];
+      };
 
-      if (typeof res === 'string') return { status, message: res };
-
-      if (typeof res === 'object' && res !== null) {
-        const body = res as {
-          message?: string | string[];
-          error?: string;
-        };
-
-        return {
-          status,
-          message: body.message ?? body.error ?? exception.message,
-        };
+      if(response?.message) {
+        const message =  Array.isArray(response?.message) ? response?.message[0] : response?.message 
+        return { status, message };
       }
-      return { status, message: exception.message };
+      return { status, message: response as string }
 
     } else if (exception instanceof EntityNotFoundError) {
       return {
@@ -77,7 +69,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     // 获取其他不确定错误，后续完成
     else if ((exception instanceof QueryFailedError)) {
-      this.logger.error('全局异常过滤器: 数据库错误');
+      this.logger.error('全局异常过滤器: 未知错误:', exception);
     }
     return {
       status: HttpStatus.INTERNAL_SERVER_ERROR,

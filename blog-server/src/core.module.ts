@@ -4,7 +4,7 @@ import { HelmetMiddleware } from "@core/helmetMiddleware.js";
 import { LoggerMiddleware } from "@core/loggerMiddleware.js";
 import { RequestContextService } from "@core/requestContext.service.js";
 import { TimeoutInterceptor } from "@core/timeoutInterceptor.js";
-import { DynamicModule, Global, MiddlewareConsumer, Module, NestModule, ValidationPipe } from "@nestjs/common";
+import { DynamicModule, Global, MiddlewareConsumer, Module, NestModule, RequestMethod, ValidationPipe } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 
@@ -19,7 +19,10 @@ export class CoreModule implements NestModule {
         LoggerMiddleware,
         HelmetMiddleware,
       )
-      .forRoutes("*");
+      .forRoutes({
+        path: '{*splat}',
+        method: RequestMethod.ALL,
+      });
   }
 
   static forRoot(): DynamicModule {
