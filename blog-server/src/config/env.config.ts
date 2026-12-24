@@ -21,11 +21,10 @@ export const envSchema = zod.object({
   BLOG_DB_SSL: zod.stringbool().optional(),
 
   BLOG_JWT_SECRET: zod.string().optional(),
-  BLOG_JWT_EXPIRES_IN: zod.string().default('2h'),
+  BLOG_JWT_TTL: zod.string().default('2h'),
+  BLOG_JWT_ALG: zod.string().default('HS256'),
+  BLOG_JWT_ISSUER: zod.string().optional(),
 
-  BLOG_SESSION_SECRET: zod.string(),
-  BLOG_SESSION_ABSOLUTE_TTL: zod.string().default('7d'),
-  BLOG_SESSION_IDLE_TTL: zod.string().default('2d'),
 });
 
 export type Env = zod.infer<typeof envSchema>;

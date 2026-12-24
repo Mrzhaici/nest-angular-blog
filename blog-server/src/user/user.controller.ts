@@ -20,4 +20,13 @@ export class UserController {
       .values(body)
       .execute();
   }
+
+  @Post('sign-in')
+  async signIn(@Body() body: CreateUserDto) {
+    this.usersRepository.createQueryBuilder()
+      .insert()
+      .into(User)
+      .values(body)
+      .execute();
+  }
 }

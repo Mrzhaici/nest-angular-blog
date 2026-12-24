@@ -1,6 +1,6 @@
 import { validateEnv } from '@config/env.config.js';
 import { blogDatabase } from '@config/db.config.js';
-import { JwtConfig } from '@config/jwt.config.js';
+import { authJwtConfig } from '@config/jwt.config.js';
 import { AuthenticationModule, AuthenticationModuleOptions } from '@nestjs/authentication';
 import { DynamicModule, Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -24,7 +24,7 @@ export class GlobalConfigModule {
 
           load: [
             blogDatabase,
-            JwtConfig
+            authJwtConfig
           ],
           validate: validateEnv,
         }),
@@ -38,7 +38,7 @@ export class GlobalConfigModule {
         AuthenticationModule.forRootAsync({
           inject: [ConfigService],
           useFactory: (configService: ConfigService) => 
-            configService.getOrThrow<AuthenticationModuleOptions>('auth_config'),
+            configService.getOrThrow<AuthenticationModuleOptions>('auth_jwt_config'),
           globalGuard: false,
         })
       ],

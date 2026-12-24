@@ -1,5 +1,5 @@
 import { IsDateString, IsEmail, IsEnum, IsInt, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 import { UesrSex, UserRole } from "./common.constant.js";
 import { Transform } from 'class-transformer';
 
@@ -27,20 +27,42 @@ export class User {
     select: false,
   })
   passwordHash: string;
+  
+  // 邮箱密文
+  @Column({
+    name: 'email_cipher',
+    type: 'text',
+    nullable: true,
+    select: false,
+  })
+  emailCipher: string | null;
+
+  // 邮箱盲索引，用于唯一约束和登录查询
+  @Index({ unique: true })
+  @Column({
+    name: 'email_hash',
+    type: 'char',
+    length: 64,
+    nullable: true,
+  })
+  emailHash: string | null;
 
   @Column({
-    type: 'varchar',
-    length: 20,
-    comment: '手机号',
+    name: 'phone_cipher',
+    type: 'text',
+    nullable: true,
+    select: false,
   })
-  phone: string;
+  phoneCipher: string | null;
 
+  @Index({ unique: true })
   @Column({
-    type: "varchar",
-    length: 255,
-    unique: true
+    name: 'phone_hash',
+    type: 'char',
+    length: 64,
+    nullable: true,
   })
-  email: string;
+  phoneHash: string | null;
 
   @Column({
     name: 'birth_date',
