@@ -29,7 +29,7 @@ export class LoggerMiddleware implements NestMiddleware {
     // 响应结束后打印访问日志，直接使用闭包中的 requestId
     res.on('finish', () => {
       const duration = Math.round(performance.now() - startTime);
-      this.logger.log(`[HTTPS] ${req.statusCode} ${req.method} ${req.originalUrl} ${requestId}`);
+      this.logger.log(`[HTTPS] ${res.statusCode} ${req.method} ${req.originalUrl} ${requestId}`);
     });
 
     // 后续 Guard、Pipe、Controller、Service 都能通过 ALS 取到 requestId

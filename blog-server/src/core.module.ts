@@ -1,4 +1,4 @@
-
+import { translateValidationErrors } from "@common/utile.validException.js";
 import { AllExceptionsFilter } from "@core/allExceptionsFilter.js";
 import { HelmetMiddleware } from "@core/helmetMiddleware.js";
 import { LoggerMiddleware } from "@core/loggerMiddleware.js";
@@ -7,6 +7,7 @@ import { TimeoutInterceptor } from "@core/timeoutInterceptor.js";
 import { DynamicModule, Global, MiddlewareConsumer, Module, NestModule, RequestMethod, ValidationPipe } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { ValidationError } from "class-validator";
 
 
 @Global()
@@ -66,8 +67,9 @@ export class CoreModule implements NestModule {
               enableImplicitConversion: true,
               exposeDefaultValues: true
             },
+            exceptionFactory: (errors: ValidationError[]) => translateValidationErrors(errors)
           }),
-        },
+        }
       ],
       exports: [RequestContextService],
     }

@@ -32,11 +32,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     const { status, message } = this.resolveError(exception);
 
-    const duration: string = new Date().toISOString()
+    const duration: string = new Date().toISOString();
 
     this.logger.error(
       `[HTTPS] ${status} ${request.method} ${request.originalUrl} ${requestId}`
-    )
+    );
 
     response.status(status).json({
       code: status,
@@ -48,9 +48,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
   }
 
   private resolveError(exception: unknown): { status: number, message: string | string[] } {
-
+    
     if (exception instanceof HttpException) {
       const status: number = exception.getStatus();
+      
       const response = exception.getResponse() as {
         message?: string | string[];
       };
@@ -64,7 +65,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     } else if (exception instanceof EntityNotFoundError) {
       return {
         status: HttpStatus.NOT_FOUND,
-        message: '数据库资源不存在',
+        message: '数据库资源不存在'
       };
     }
     // 获取其他不确定错误，后续完成

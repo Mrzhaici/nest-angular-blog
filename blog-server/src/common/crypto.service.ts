@@ -1,18 +1,21 @@
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
+import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "crypto";
 
 
 @Injectable()
 export class CryptoService {
 
   private readonly encryptionKey: Buffer;
+  private readonly hmacKey: Buffer;
 
   constructor(
     private readonly configService: ConfigService
   ) {
     this.encryptionKey =
       Buffer.from(this.configService.get<string>('DATA_ENCRYPTION_KEY')!, 'base64');
+
+    this.hmacKey =  Buffer.from(this.configService.get<string>('DATA_HMAC_KEY')!, 'base64');
   }
 
   /**
@@ -51,10 +54,10 @@ export class CryptoService {
    * @param encryptedText 
    */
   public decrypt(encryptedText: string): string {
-    try{
+    try {
       const [version, ivText, tagText, dataText] =
         encryptedText.split(':');
-  
+
       if (
         version !== 'v1' ||
         !ivText ||
@@ -63,15 +66,15 @@ export class CryptoService {
       ) {
         throw new Error('无效加密数据');
       }
-  
+
       const iv = Buffer.from(ivText, 'base64');
       const authTag = Buffer.from(tagText, 'base64');
       const encrypted = Buffer.from(dataText, 'base64');
-  
+
       if (iv.length !== 12 || authTag.length !== 16) {
         throw new Error('无效的加密参数')
       }
-  
+
       const decipher = createDecipheriv('aes-256-gcm', this.encryptionKey, iv);
       decipher.setAuthTag(authTag);
       const decrypted = Buffer.concat([
@@ -80,12 +83,21 @@ export class CryptoService {
       ]).toString('utf8');
 
       return decrypted;
-    }catch{
+    } catch {
       throw new InternalServerErrorException(
         '无法解密敏感数据'
       )
     }
-
   }
 
+  /**
+   * HMAC-SHA256 确定性索引
+   * @param value 
+   * @returns 
+   */
+  createLookupHash(value: string): string {
+    return createHmac('sha256', this.hmacKey)
+      .update(value, 'utf8')
+      .digest('hex');
+  }
 }

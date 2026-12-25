@@ -1,4 +1,3 @@
-// src/common/middleware/helmet.middleware.ts
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import type { Request, Response, NextFunction } from 'express';
 import helmet from 'helmet';

@@ -1,4 +1,4 @@
-import { IsDateString, IsEmail, IsEnum, IsInt, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
+import { IsDateString, IsEmail, IsEnum, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 import { UesrSex, UserRole } from "./common.constant.js";
 import { Transform } from 'class-transformer';
@@ -27,12 +27,11 @@ export class User {
     select: false,
   })
   passwordHash: string;
-  
+
   // 邮箱密文
   @Column({
     name: 'email_cipher',
     type: 'text',
-    nullable: true,
     select: false,
   })
   emailCipher: string | null;
@@ -43,7 +42,6 @@ export class User {
     name: 'email_hash',
     type: 'char',
     length: 64,
-    nullable: true,
   })
   emailHash: string | null;
 
@@ -69,7 +67,7 @@ export class User {
     type: 'date',
     nullable: true,
   })
-  birthday?: Date;
+  birthday?: string;
 
   @Column({
     type: 'enum',
@@ -105,6 +103,7 @@ export class User {
   updateDate: Date;
 }
 
+
 export class CreateUserDto {
   @IsString()
   @Length(3, 50, { message: '用户名长度必须在 3~50 个字符之间' })
@@ -118,7 +117,7 @@ export class CreateUserDto {
   @Matches(/^(?=.*[A-Za-z])(?=.*\d)\S{8,50}$/, {
     message: '密码必须包含字母和数字，且不能包含空格',
   })
-  passwordHash: string;
+  password: string;
 
   @IsOptional()
   @IsString()
@@ -151,4 +150,18 @@ export class CreateUserDto {
   @IsString()
   @MaxLength(200, { message: '个人简介长度不能超过 200 个字符' })
   bio?: string;
+}
+
+export class UserResponseDto {
+  id: string;
+  username: string;
+  role: string;
+  email: string | null;
+  phone: string | null;
+  birthday: string | null;
+  sex: string | null;
+  avatar: string | null;
+  bio: string | null
+  createDate: Date;
+  updateDate: Date;
 }
