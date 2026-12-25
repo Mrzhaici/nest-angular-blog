@@ -1,4 +1,4 @@
-import { IsDateString, IsEmail, IsEnum, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
+import { IsDateString, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 import { UesrSex, UserRole } from "./common.constant.js";
 import { Transform } from 'class-transformer';
@@ -101,6 +101,16 @@ export class User {
     comment: '创建时间',
   })
   updateDate: Date;
+}
+
+export class SignInUserDto {
+  @IsEmail({}, { message: '邮箱格式不正确' })
+  @IsNotEmpty({ message: '邮箱不能为空' })
+  email: string;
+
+  @IsString()
+  @IsNotEmpty({ message: '密码不能为空' })
+  password: string;
 }
 
 
