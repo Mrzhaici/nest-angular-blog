@@ -1,12 +1,23 @@
 import { Module } from "@nestjs/common";
-import { JwtAuth } from "./auth.service.js";
+import { AuthController } from "./auth.controller.js";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { User } from "@constant/user.constant.js";
+import { AuthService } from "./auth.service.js";
+import { JwtAuthService } from "./jwtAuth.service.js";
+
+
+
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User])],
+  imports: [
+    TypeOrmModule.forFeature([User])
+  ],
+  controllers: [
+    AuthController
+  ],
   providers: [
-    JwtAuth,
+    AuthService,
+    JwtAuthService
   ]
 })
-export class AuthModule {}
+export class AuthModule { }

@@ -39,7 +39,7 @@ export class GlobalConfigModule {
           inject: [ConfigService],
           useFactory: (configService: ConfigService) => 
             configService.getOrThrow<AuthenticationModuleOptions>('auth_jwt_config'),
-          globalGuard: false,
+          globalGuard: true,
         })
       ],
 

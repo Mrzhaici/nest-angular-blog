@@ -2,6 +2,7 @@ import { IsDateString, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Length
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 import { UesrSex, UserRole } from "./common.constant.js";
 import { Transform } from 'class-transformer';
+import { IssuedTokens } from "@nestjs/authentication";
 
 @Entity('user')
 export class User {
@@ -167,11 +168,11 @@ export class UserResponseDto {
   username: string;
   role: string;
   email: string | null;
-  phone: string | null;
-  birthday: string | null;
-  sex: string | null;
-  avatar: string | null;
-  bio: string | null
+  phone?: string | null;
+  birthday?: string | null;
+  sex: string;
+  avatar?: string | null;
+  bio?: string | null
   createDate: Date;
   updateDate: Date;
 }
