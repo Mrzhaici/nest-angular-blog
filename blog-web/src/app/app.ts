@@ -9,20 +9,17 @@ import { TranslocoService } from '@jsverse/transloco';
   selector: 'blog-root',
   imports: [RouterOutlet],
   template: `
-      <router-outlet />
-
+    <router-outlet />
   <!-- bg-[oklch(98.7%_0.026_102.212)] -->
 `,
 })
 export class App {
 
-  private router: Router = inject(Router);
-
-  private translocoService: TranslocoService = inject(TranslocoService);
-
-  private title: Title = inject(Title);
-
-  constructor() {
+  constructor(
+    private readonly router: Router,
+    private translocoService: TranslocoService,
+    private title: Title
+  ) {
 
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),

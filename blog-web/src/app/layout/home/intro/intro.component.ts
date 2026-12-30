@@ -14,7 +14,9 @@ interface introNav {
 })
 export class HomeIntroComponent {
 
-  private router: Router = inject(Router);
+  constructor(
+    private router: Router
+  ){}
 
   public readonly introNavRouteList: introNav[] = [
     {

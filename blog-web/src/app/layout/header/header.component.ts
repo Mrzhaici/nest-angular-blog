@@ -14,12 +14,10 @@ export class HeaderComponent {
 
   public menuOpen: WritableSignal<boolean> = signal(false);
 
-  private router = inject(Router)
+  constructor(
+    private readonly router: Router
+  ) {}
 
-  constructor() {}
-
-
-  
   /**
    * 导航路由
    * @param navRoute 

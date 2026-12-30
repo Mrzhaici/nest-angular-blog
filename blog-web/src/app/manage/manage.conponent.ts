@@ -1,10 +1,23 @@
 import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { AsideComponent } from "./aside/aside.component";
 
 
 @Component({
   selector: "blog-manage",
-  template: ""
+  template: `
+  <blog-manage-aside></blog-manage-aside>
+  <router-outlet />
+  `,
+  imports: [
+    RouterOutlet,
+    AsideComponent
+  ],
+
 })
 export class ManageComponent {
 
+  constructor() {
+    
+  }
 }

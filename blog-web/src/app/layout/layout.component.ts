@@ -7,7 +7,7 @@ import { FooterComponent } from "./footer/footer.component";
 @Component({
   selector: 'blog-layout',
   template: `
-    <div class="flex min-h-dvh flex-col">
+    <div class="flex min-h-dvh flex-col bg-bg-primary">
       <blog-header />
       <main class="flex min-h-0 flex-1 flex-col">
         <router-outlet />

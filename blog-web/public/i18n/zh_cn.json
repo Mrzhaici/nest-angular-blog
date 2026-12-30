@@ -40,5 +40,12 @@
   "blog.footer.fufu520": "fufuの小窝",
   "blog.footer.mibase": "昭鸢笺",
   "blog.footer.copyright": "©2026-~tianxu",
-  "blog.footer.utility.tool": "学习和工具"
+  "blog.footer.utility.tool": "学习和工具",
+
+  "blog.management.summary.title": "数据概括·后台管理",
+  "blog.management.auth.title": "登陆·后台管理",
+  "blog.management.article.title": "文章管理·后台管理",
+  "blog.management.writing.title": "写文章·后台管理",
+  "blog.management.tag.title": "标签管理·后台管理",
+  "blog.management.photography.title": "摄影相册·后台管理"
 }

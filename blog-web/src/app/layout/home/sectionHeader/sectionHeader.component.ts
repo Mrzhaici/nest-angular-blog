@@ -10,7 +10,9 @@ import { TranslocoPipe } from "@jsverse/transloco";
 })
 export class SectionHeaderComponent {
 
-  private router: Router = inject(Router);
+  constructor(
+    private router: Router
+  ){}
 
   public toArticleRoute() {
     this.router.navigate(['article']);
