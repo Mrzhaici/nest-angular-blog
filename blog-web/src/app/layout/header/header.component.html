@@ -42,7 +42,7 @@
             class="px-5 py-2 text-base font-['SimSun'] cursor-pointer
                hover:bg-white hover:text-[#0f172a] transition-colors
                rounded-[10px] text-[#5b6478] relative">
-            {{ item?.label | transloco }}
+            {{ $safeNavigationMigration(item?.label) | transloco }}
           </button>
         </li>
         }

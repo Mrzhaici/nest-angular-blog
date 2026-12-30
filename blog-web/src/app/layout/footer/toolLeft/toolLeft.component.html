@@ -9,9 +9,9 @@
     <ul class="mt-4 space-y-3">
       @for (item of toolStudyNavList; track $index) {
       <li>
-        <a [href]="item?.linkT" target="_blank" class="text-[12px] rounded-sm px-2 py-1 text-white"
+        <a [href]="$safeNavigationMigration(item?.linkT)" target="_blank" class="text-[12px] rounded-sm px-2 py-1 text-white"
           [class]='item?.color'>
-          {{ item?.nameT | transloco}}
+          {{ $safeNavigationMigration(item?.nameT) | transloco}}
         </a>
       </li>
       }
@@ -26,9 +26,9 @@
     <ul class="mt-4 space-y-3">
       @for (item of blogrollNavList; track $index) {
       <li>
-        <a [href]="item?.linkT" target="_blank" class="text-[12px] rounded-sm px-2 py-1 text-slate-700"
+        <a [href]="$safeNavigationMigration(item?.linkT)" target="_blank" class="text-[12px] rounded-sm px-2 py-1 text-slate-700"
           [class]='item?.color'>
-          {{ item?.nameT | transloco}}
+          {{ $safeNavigationMigration(item?.nameT) | transloco}}
         </a>
       </li>
       }
