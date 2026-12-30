@@ -16,10 +16,14 @@ export class HeaderComponent {
 
   private router = inject(Router)
 
-  constructor() {
-  }
+  constructor() {}
+
 
   
+  /**
+   * 导航路由
+   * @param navRoute 
+   */
   public navOnClick(navRoute: string): void {
     this.router.navigate([navRoute]);
     if(this.menuOpen()) {

@@ -1,9 +1,10 @@
-import { CreateUserDto, SignInUserDto, UserResponseDto } from "@constant/user.constant.js";
-import { Body, Controller, Post, Res } from "@nestjs/common";
+import { CreateUserDto, SignInUserDto, User, UserResponseDto } from "@constant/user.constant.js";
+import { Body, Controller, Delete, HttpCode, Post, Res } from "@nestjs/common";
 import { from, map, Observable, switchMap, tap } from "rxjs";
 import { AuthService } from "./auth.service.js";
-import { Public, TokenService } from "@nestjs/authentication";
+import { CurrentUser, Public, TokenService } from "@nestjs/authentication";
 import type { Response } from 'express';
+import { Throttle } from "@nestjs/throttler";
 
 @Public()
 @Controller('auth')
@@ -30,6 +31,7 @@ export class AuthController {
    * @param res 
    * @returns 
    */
+  @Throttle({ default: { limit: 30, ttl: 60000 } })
   @Post('sign-in')
   signIn(
     @Body() body: SignInUserDto,
@@ -46,7 +48,7 @@ export class AuthController {
               }),
           ).pipe(
             tap(_tokens => {
-              // 后续完善
+              //TODO: 后续完善
               res.cookie('access_token', _tokens.accessToken, {
                 httpOnly: true,   // 后续完善
                 secure: false, // 本地 HTTP 调试用 false；生产 HTTPS 用 true
@@ -70,5 +72,15 @@ export class AuthController {
   @Post('sign-out')
   signOut(@Body() body: SignInUserDto): { message: string } {
     return { message: '退出成功！' };
+  }
+
+  /**
+   * 注销账号，待完善
+   * @param body 
+   */
+  @Delete('me')
+  @HttpCode(200)
+  deactivateAccount(@CurrentUser() user: User) {
+    return this.authService.softDeleteById(user.id);
   }
 }

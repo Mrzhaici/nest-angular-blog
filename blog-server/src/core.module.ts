@@ -6,7 +6,7 @@ import { RequestContextService } from "@core/requestContext.service.js";
 import { TimeoutInterceptor } from "@core/timeoutInterceptor.js";
 import { DynamicModule, Global, MiddlewareConsumer, Module, NestModule, RequestMethod, ValidationPipe } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
-import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { minutes, ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { ValidationError } from "class-validator";
 
 

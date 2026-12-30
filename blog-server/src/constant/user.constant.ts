@@ -1,5 +1,5 @@
 import { IsDateString, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Length, Matches, MaxLength } from "class-validator";
-import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { UesrSex, UserRole } from "./common.constant.js";
 import { Transform } from 'class-transformer';
 import { IssuedTokens } from "@nestjs/authentication";
@@ -23,7 +23,7 @@ export class User {
   username: string;
 
   @Column({
-    type: "varchar",
+    type: "char",
     length: 100,
     select: false,
   })
@@ -97,11 +97,18 @@ export class User {
   })
   createDate: Date;
 
-  @CreateDateColumn({
+  @UpdateDateColumn({
     name: 'update_time',
-    comment: '创建时间',
+    comment: '更新时间',
   })
   updateDate: Date;
+  // 软删除时间：未删除时为 null，删除后自动写入当前时间
+  @DeleteDateColumn({
+    name: 'deleted_at',
+    type: 'datetime',
+    nullable: true,
+  })
+  deletedAt?: Date | null;
 }
 
 export class SignInUserDto {

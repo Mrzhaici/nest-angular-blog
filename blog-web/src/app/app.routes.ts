@@ -9,6 +9,10 @@ export const routes: Routes = [
       {
         path: '',
         loadChildren: () => import('./layout/layout.router').then(m => m.layoutRoutes)
+      },
+      {
+        path: 'manage',
+        loadChildren: () => import('./manage/manage.router').then(m => m.manageRoutes)
       }
     ]
   }

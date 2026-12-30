@@ -1,9 +1,9 @@
 import { CryptoService } from "@common/crypto.service.js";
 import { CreateUserDto, SignInUserDto, User, UserResponseDto } from "@constant/user.constant.js";
-import { IssuedTokens, PasswordHasher, TokenService } from "@nestjs/authentication";
+import { PasswordHasher } from "@nestjs/authentication";
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { from, map, Observable, of, switchMap } from "rxjs";
+import { from, map, Observable, of, switchMap, tap } from "rxjs";
 import { Repository } from "typeorm";
 
 
@@ -12,7 +12,7 @@ export class AuthService {
 
   constructor(
     @InjectRepository(User)
-    private usersRepository: Repository<User>,
+    private userRepository: Repository<User>,
     private readonly cryptoService: CryptoService,
     private readonly passwordHash: PasswordHasher,
   ) { }
@@ -26,7 +26,7 @@ export class AuthService {
     return this.createUserOrm(user)
       .pipe(
         switchMap((_user: User) =>
-          from(this.usersRepository.save(_user))
+          from(this.userRepository.save(_user))
         ),
         map((_userOrm: User) => this.userOrmToFrontDto(_userOrm))
       )
@@ -40,7 +40,7 @@ export class AuthService {
   login(dto: SignInUserDto): Observable<UserResponseDto> {
     const emailHash = this.cryptoService.createLookupHash(dto.email);
     return from(
-      this.usersRepository
+      this.userRepository
         .createQueryBuilder('user')
         .addSelect([
           'user.passwordHash',
@@ -69,6 +69,41 @@ export class AuthService {
   }
 
   /**
+   * 注销用户，待完善。
+   * @param userId 
+   * @returns 
+   */
+  softDeleteById(userId: string): Observable<any> {
+    if (userId?.length > 0) {
+      return from(this.userRepository.softDelete(userId))
+        .pipe(
+          tap(_res => {
+            // 测试
+          })
+        )
+    } else {
+      throw new UnauthorizedException('用户信息有误，注销失败');
+    }
+  }
+
+  /**
+   * 通过id查询user信息，不带密码哈希
+   * @param id 
+   * @returns 
+   */
+  findById(id: string): Promise<User | null> {
+    return this.userRepository.findOneBy({ id });
+  }
+
+  findByEmailWithPassWord(id: string): Promise<User | null> {
+    return this.userRepository
+      .createQueryBuilder('user')
+      .select('user.password')
+      .where('user.email = :email', { id })
+      .getOne();
+  }
+
+  /**
    * 对user的 password、email、phone 加密。
    * @param user 
    * @returns 
@@ -77,7 +112,7 @@ export class AuthService {
     const _password: string = _userDto.password;
     const _email: string = _userDto.email;
     const _phone: string | undefined = _userDto.phone;
-    const userOrm: User = this.usersRepository.create();
+    const userOrm: User = this.userRepository.create();
     return from(this.passwordHash.hash(_password))
       .pipe(
         map(_passwordHash => {

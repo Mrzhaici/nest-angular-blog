@@ -6,6 +6,9 @@ export interface RequestContextStore {
   startTime: number;
 }
 
+/**
+ * Request上下文，获取requestID等
+ */
 @Injectable()
 export class RequestContextService {
   private readonly als = new AsyncLocalStorage<RequestContextStore>();
