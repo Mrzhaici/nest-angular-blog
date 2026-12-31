@@ -1,3 +1,8 @@
-<div class="bg-bg-manage-primary h-screen">
-<blog-auth-sidebar></blog-auth-sidebar>
+<div class="bg-bg-manage-primary h-screen grid content-center justify-items-center">
+  <div class="w-4xl flex overflow-hidden flex-row rounded-3xl shadow-xl">
+    <blog-auth-sidebar class="flex-1"></blog-auth-sidebar>
+    <div class="flex-1">
+      <router-outlet/>
+    </div>
+  </div>
 </div>

@@ -1,5 +1,10 @@
 
 
+export interface LoginUserModel {
+  email: string,
+  password: string,
+}
+
 export class UserResponseDto {
   id: string;
   username: string;

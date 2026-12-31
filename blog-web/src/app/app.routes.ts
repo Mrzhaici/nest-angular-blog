@@ -13,7 +13,7 @@ export const routes: Routes = [
       },
       {
         path: "auth",
-        loadComponent: () => import("./auth/auth.component").then(m => m.AuthComponent),
+        loadChildren: () => import('./auth/auth.router').then(m => m.AuthRoutes),
         data: {
           title: "blog.management.auth.title"
         }
@@ -21,7 +21,7 @@ export const routes: Routes = [
       {
         path: 'management',
         canActivate: [authGuard],
-        loadChildren: () => import('./manage/manage.router').then(m => m.manageRoutes)
+        loadChildren: () => import('./manage/manage.router').then(m => m.manageRoutes),
       }
     ]
   }

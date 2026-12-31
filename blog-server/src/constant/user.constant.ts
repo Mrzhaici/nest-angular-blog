@@ -121,7 +121,6 @@ export class SignInUserDto {
   password: string;
 }
 
-
 export class CreateUserDto {
   @IsString()
   @Length(3, 50, { message: '用户名长度必须在 3~50 个字符之间' })
@@ -144,7 +143,7 @@ export class CreateUserDto {
   phone?: string;
 
   @IsEmail({}, { message: '邮箱格式不正确' })
-  @MaxLength(255, { message: '邮箱长度不能超过 255 个字符' })
+  @MaxLength(125, { message: '邮箱长度不能超过 125 个字符' })
   @Matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/, { message: '邮箱格式不正确' })
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
