@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnDestroy, OnInit, signal, WritableSignal } from "@angular/core";
 import { ToolLeftComponent } from "./toolLeft/toolLeft.component";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { BlogrollComponent } from "./blogroll/blogroll.component";
@@ -14,7 +14,6 @@ interface Duration {
 @Component({
   selector: 'blog-footer',
   templateUrl: './footer.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslocoPipe, ToolLeftComponent, BlogrollComponent]
 })
 export class FooterComponent implements OnInit, OnDestroy {

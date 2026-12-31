@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { Component } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { BlogrollNavList, ToolNav, ToolStudyNavList } from "./toolLeft.constant";
 
@@ -6,7 +6,6 @@ import { BlogrollNavList, ToolNav, ToolStudyNavList } from "./toolLeft.constant"
 @Component({
   selector: 'blog-tool-left',
   templateUrl: './toolLeft.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslocoPipe]
 })
 export class ToolLeftComponent {

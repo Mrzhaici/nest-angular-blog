@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal, Signal, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, signal, WritableSignal } from "@angular/core";
 import { TranslocoPipe } from "@jsverse/transloco";
 import { navListObj, NavListType } from "./header.constant";
 import { Router, RouterLink, RouterLinkActive } from "@angular/router";
@@ -6,7 +6,6 @@ import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 @Component({
   selector: 'blog-header',
   templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslocoPipe, RouterLink, RouterLinkActive]
 })
 export class HeaderComponent {

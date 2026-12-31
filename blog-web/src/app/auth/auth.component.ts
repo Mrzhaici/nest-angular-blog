@@ -1,10 +1,13 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { SidebarComponent } from "./sidebar/sidebar.component";
 
 
 @Component({
-  selector: "blog-manage-auth",
-  changeDetection: ChangeDetectionStrategy.Eager,
-  templateUrl: "./auth.component.html"
+  selector: "blog-auth",
+  templateUrl: "./auth.component.html",
+  imports: [
+    SidebarComponent
+  ]
 })
 export class AuthComponent {
 

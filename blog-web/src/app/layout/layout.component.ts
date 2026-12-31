@@ -15,7 +15,6 @@ import { FooterComponent } from "./footer/footer.component";
       <blog-footer />
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [HeaderComponent, RouterOutlet, FooterComponent],
 })
 export class LayoutCoMponent {

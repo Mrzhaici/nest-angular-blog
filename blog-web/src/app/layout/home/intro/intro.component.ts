@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
+import { Component } from "@angular/core";
 import { Router } from "@angular/router";
 import { TranslocoPipe } from "@jsverse/transloco";
 
@@ -10,7 +10,6 @@ interface introNav {
 @Component({
   selector: 'blog-home-intro',
   templateUrl: './intro.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslocoPipe]
 })
 export class HomeIntroComponent {

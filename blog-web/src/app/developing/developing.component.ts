@@ -1,9 +1,8 @@
-import { Component, input, ChangeDetectionStrategy } from "@angular/core";
+import { Component, input } from "@angular/core";
 
 
 @Component({
   selector: "blog-developing",
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div class="mx-auto w-[min(1180px,calc(100%-48px))]
              max-sm:w-[calc(100%-32px)] flex justify-center">
              <div class="py-20">

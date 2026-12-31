@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import { AsideComponent } from "./aside/aside.component";
 
@@ -9,7 +9,6 @@ import { AsideComponent } from "./aside/aside.component";
   <blog-manage-aside></blog-manage-aside>
   <router-outlet />
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterOutlet,
     AsideComponent
