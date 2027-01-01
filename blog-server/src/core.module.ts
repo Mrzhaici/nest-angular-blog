@@ -42,14 +42,17 @@ export class CoreModule implements NestModule {
       ],
       providers: [
         RequestContextService,
+        // 超时请求中间件
         {
           provide: APP_INTERCEPTOR,
           useClass: TimeoutInterceptor
         },
+        // 限制单位请求次数
         {
           provide: APP_GUARD,
           useClass: ThrottlerGuard
         },
+        // 全局错误过滤器
         {
           provide: APP_FILTER,
           useClass: AllExceptionsFilter,

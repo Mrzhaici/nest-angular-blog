@@ -1,37 +1,50 @@
 import { CreateUserDto, SignInUserDto, User, UserResponseDto } from "@constant/user.constant.js";
-import { Body, Controller, Delete, HttpCode, Post, Res } from "@nestjs/common";
-import { from, map, Observable, switchMap, tap } from "rxjs";
+import { Body, Controller, Delete, Get, HttpCode, Post, Res } from "@nestjs/common";
+import { from, map, Observable, of, switchMap, tap } from "rxjs";
 import { AuthService } from "./auth.service.js";
 import { CurrentUser, Public, TokenService } from "@nestjs/authentication";
 import type { Response } from 'express';
 import { Throttle } from "@nestjs/throttler";
 
-@Public()
 @Controller('auth')
 export class AuthController {
-
+  
   constructor(
     private authService: AuthService,
     private readonly tokenService: TokenService
   ) { }
-
+  
+  /**
+   * 前端用户刷新页面重新获取user信息
+   * @param user 
+   * @returns 
+  */
+ @Get('me')
+ findMeByToken(
+   @CurrentUser() user: User,
+  ): Observable<UserResponseDto> {
+    return of(this.authService.toResponseDto(user));
+  }
+  
   /**
    * 注册user
    * @param body 
    * @returns 
-   */
+  */
+  @Public()
   @Post('sign-up')
   signUp(@Body() body: CreateUserDto): Observable<UserResponseDto> {
     return this.authService.signUp(body);
   }
-
+  
   /**
    * 登陆user
    * @param body 
    * @param res 
    * @returns 
-   */
-  @Throttle({ default: { limit: 30, ttl: 60000 } })
+  */
+ @Public()
+ @Throttle({ default: { limit: 30, ttl: 60000 } })
   @Post('sign-in')
   signIn(
     @Body() body: SignInUserDto,
@@ -65,7 +78,7 @@ export class AuthController {
   }
 
   /**
-   * 退出登陆
+   * 退出登陆，后续实现该接口。
    * @param body 
    * @returns 
    */

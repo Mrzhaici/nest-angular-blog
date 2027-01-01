@@ -1,11 +1,12 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
-import { provideTransloco, TranslocoPipe } from '@jsverse/transloco';
+import { provideTransloco } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from '../core/transloco.service';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { AuthInterceptor } from '@core/interceptor/auth.interceptor';
+import { ErrorInterceptor } from '@core/interceptor/error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,7 +17,9 @@ export const appConfig: ApplicationConfig = {
     // 路由和ssr渲染
     provideRouter(routes), provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     // HttpClientModule
-    provideHttpClient(withFetch()),
+    provideHttpClient(
+      withInterceptorsFromDi(),
+    ),
     // 国际化transloco
     provideTransloco({
       config: {
@@ -30,5 +33,17 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
+    
+    // 拦截器
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true,
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ErrorInterceptor,
+      multi: true,
+    },
   ]
 };

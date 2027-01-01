@@ -29,6 +29,9 @@
       "@constant/*": [
         "./src/constant/*"
       ],
+      "@environments/*": [
+        "./src/environments/*"
+      ],
     }
   },
   "angularCompilerOptions": {

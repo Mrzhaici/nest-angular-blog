@@ -5,7 +5,7 @@
     {{ 'blog.management.login.description' | transloco }}
   </p>
 
-  <form class="mt-7.5" [formRoot]="loginForm" novalidate (submit)="onSubmit($event)">
+  <form class="mt-7.5" [formRoot]="loginForm" novalidate>
     <!-- 账号 -->
     <div class="mb-5">
       <label class="mb-2 block text-[12.5px] font-bold text-[#5b6478]">
@@ -41,7 +41,7 @@
     <!-- 密码 -->
     <div class="mb-8">
       <label class="mb-2 block text-[12.5px] font-bold text-[#5b6478]" for="password">
-        {{ 'blog.password' | transloco }}
+        {{ 'blog.password' | transloco }} 
       </label>
       <div class="relative flex items-center">
         <svg
@@ -91,7 +91,7 @@
 
     <!-- 登录按钮 -->
     <button
-      [disabled]="!loginForm().valid()"
+      [disabled]="loginForm().invalid() || loginForm().submitting()"
       type="submit"
       class="h-[47px] w-full rounded-xl bg-linear-to-r from-[#2f6bff] to-[#5a63f0] text-[15px] font-extrabold text-white shadow-[0_14px_20px_-12px_rgba(47,107,255,.95)] cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
     >

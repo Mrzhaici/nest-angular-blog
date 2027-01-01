@@ -20,7 +20,7 @@ export class TagService {
       .getMany()
     ).pipe(
       tap(_tags => {
-        console.log('tag:' ,_tags);
+        // console.log('tag:' ,_tags);
       })
     )
   }

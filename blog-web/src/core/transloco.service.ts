@@ -9,7 +9,11 @@ import { Observable } from "rxjs";
 })
 export class TranslocoHttpLoader implements TranslocoLoader {
 
-  private http = inject(HttpClient);
+  constructor(
+    private http: HttpClient
+
+  ) { }
+
 
   getTranslation(lang: string, data?: TranslocoLoaderData): Observable<Translation> | Promise<Translation> {
     return this.http.get<Translation>(`/i18n/${lang}.json`);

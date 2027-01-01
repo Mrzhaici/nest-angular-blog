@@ -28,7 +28,7 @@ export class AuthService {
         switchMap((_user: User) =>
           from(this.userRepository.save(_user))
         ),
-        map((_userOrm: User) => this.userOrmToFrontDto(_userOrm))
+        map((_userOrm: User) => this.toResponseDto(_userOrm))
       )
   }
 
@@ -61,7 +61,7 @@ export class AuthService {
             if (!_passwordValid) {
               throw new UnauthorizedException('邮箱或密码错误');
             }
-            return this.userOrmToFrontDto(_userOrm);
+            return this.toResponseDto(_userOrm);
           }),
         );
       }),
@@ -93,14 +93,6 @@ export class AuthService {
    */
   findById(id: string): Promise<User | null> {
     return this.userRepository.findOneBy({ id });
-  }
-
-  findByEmailWithPassWord(id: string): Promise<User | null> {
-    return this.userRepository
-      .createQueryBuilder('user')
-      .select('user.password')
-      .where('user.email = :email', { id })
-      .getOne();
   }
 
   /**
@@ -151,7 +143,7 @@ export class AuthService {
 
   }
 
-  private userOrmToFrontDto(_user: User): UserResponseDto {
+  toResponseDto(_user: User): UserResponseDto {
     const userDto = new UserResponseDto();
     userDto.id = _user.id;
     userDto.username = _user.username;

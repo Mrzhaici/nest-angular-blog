@@ -13,6 +13,11 @@ export class JwtAuthService extends JwtBearerProvider<User> {
     registry.registerProvider(this);
   }
 
+  /**
+   * 通过token获取用户信息，查询不到返回错误信息。
+   * @param claims 
+   * @returns 
+   */
   protected async validate(claims: JwtClaims): Promise<User | null | undefined> {
     const userId = claims.sub;
     if(userId) {
