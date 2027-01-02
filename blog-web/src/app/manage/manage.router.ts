@@ -28,8 +28,8 @@ export const manageRoutes: Routes = [
         }
       },
       {
-        path: "editor",
-        loadComponent: () => import("./editor/editor.component").then(m => m.EditorArticleComponent),
+        path: "writing",
+        loadComponent: () => import("./writing/writing.component").then(m => m.WritingArticleComponent),
         data: {
           title: "blog.management.writing.title"
         }
@@ -46,6 +46,13 @@ export const manageRoutes: Routes = [
         loadComponent: () => import("./photography/photography.component").then(m => m.PhotographyComponent),
         data: {
           title: "blog.management.photography.title"
+        }
+      },
+      {
+        path: "message",
+        loadComponent: () => import("./message/message.component").then(m => m.MessageComponent),
+        data: {
+          title: "blog.management.message.title"
         }
       }
     ]

@@ -29,6 +29,9 @@
   "blog.exceed.minimum": "少于最小字符",
   "blog.pattern.email": "请输入正确邮箱",
   "blog.pattern.password": "密码必须包含字母和数字，且不能包含空格",
+  "blog.other": "其他",
+  "blog.summary": "概括",
+  "blog.content": "内容",
   
   "blog.home.h1": "写代码",
   "blog.home.h2": "也写点值得留下的东西",
@@ -62,6 +65,13 @@
   "blog.footer.copyright": "©2026-~tianxu",
   "blog.footer.utility.tool": "学习和工具",
 
+  "blog.management.summary": "数据概括",
+  "blog.management.article": "文章管理",
+  "blog.management.writing": "写文章",
+  "blog.management.tag": "标签管理",
+  "blog.management.photography": "摄影相册",
+  "blog.management.message": "评论留言",
+  "blog.management.message.title": "评论留言·后台管理",
   "blog.management.summary.title": "数据概括·后台管理",
   "blog.management.auth.title": "登陆·后台管理",
   "blog.management.article.title": "文章管理·后台管理",

@@ -2,7 +2,9 @@ import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "crypto";
 
-
+/**
+ * 加密_解密关键数据
+ */
 @Injectable()
 export class CryptoService {
 

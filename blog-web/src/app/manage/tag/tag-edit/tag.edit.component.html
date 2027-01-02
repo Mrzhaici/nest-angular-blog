@@ -1,0 +1,59 @@
+<div class="w-full max-w-[400px] rounded-2xl border border-[#e9ecf2] bg-white p-7 shadow-[0_1px_2px_rgba(16,24,40,.05),0_18px_40px_-28px_rgba(16,24,40,.35)]">
+  <!-- 标题 -->
+  <h3 class="relative mb-6 pl-3.5 text-[17px] font-extrabold text-[#0f172a]">
+    <span class="absolute left-0 top-1/2 h-[18px] w-[4px] -translate-y-1/2 rounded-full bg-[linear-gradient(180deg,#2f6bff,#7c5cf0)]"></span>
+    新建标签
+  </h3>
+
+  <div class="space-y-5">
+    <!-- 标签名称 -->
+    <div>
+      <label class="mb-2 block text-[13px] font-bold text-[#5b6478]">标签名称</label>
+      <input
+        type="text"
+        placeholder="Angular"
+        class="h-11 w-full rounded-xl border border-[#e9ecf2] bg-[#fafbfd] px-3.5 text-sm text-[#0f172a] outline-none transition placeholder:text-[#aab2c8] focus:border-[#b9ccff] focus:bg-white focus:ring-4 focus:ring-[#2f6bff]/10"
+      />
+    </div>
+
+    <!-- 主题色 -->
+    <div>
+      <label class="mb-2.5 block text-[13px] font-bold text-[#5b6478]">主题色</label>
+      <div class="flex items-center gap-3">
+        @for (c of colors; track c.name) {
+          <label class="cursor-pointer">
+            <input
+              type="radio"
+              name="tagColor"
+              class="peer sr-only"
+              [value]="c.value"
+              [checked]="c.name === 'red'"
+            />
+            <span
+              class="block h-9 w-9 rounded-[11px] transition peer-checked:ring-2 peer-checked:ring-[#1e293b] peer-checked:ring-offset-2 peer-hover:scale-105"
+              [style.background]="c.value"
+            ></span>
+          </label>
+        }
+      </div>
+    </div>
+
+    <!-- 描述 -->
+    <div>
+      <label class="mb-2 block text-[13px] font-bold text-[#5b6478]">描述（可选）</label>
+      <textarea
+        rows="3"
+        placeholder="简单介绍这个标签…"
+        class="w-full resize-y rounded-xl border border-[#e9ecf2] bg-[#fafbfd] px-3.5 py-3 text-sm leading-relaxed text-[#0f172a] outline-none transition placeholder:text-[#aab2c8] focus:border-[#b9ccff] focus:bg-white focus:ring-4 focus:ring-[#2f6bff]/10"
+      ></textarea>
+    </div>
+
+    <!-- 保存 -->
+    <button
+      type="button"
+      class="h-12 w-full rounded-xl bg-[linear-gradient(135deg,#2f6bff,#5a63f0)] text-[15px] font-extrabold tracking-[.2em] text-white shadow-[0_14px_26px_-12px_rgba(47,107,255,.95)] transition hover:-translate-y-px"
+    >
+      保存标签
+    </button>
+  </div>
+</div>

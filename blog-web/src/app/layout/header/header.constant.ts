@@ -1,7 +1,7 @@
 
 export interface NavListType {
   label: string,
-  navRoute: string,
+  route: string,
   exact?: boolean,
   "children"?: NavListType[]
 }
@@ -10,19 +10,19 @@ export interface NavListType {
 export const navListObj: NavListType[] = [
   {
     label: 'blog.home',
-    navRoute: 'home',
+    route: 'home',
     exact: true
   },
   {
     label: 'blog.article',
-    navRoute: 'article'
+    route: 'article'
   },
   {
     label: 'blog.photography',
-    navRoute: 'photography'
+    route: 'photography'
   },
   {
     label: 'blog.message',
-    navRoute: 'message'
+    route: 'message'
   },
 ]

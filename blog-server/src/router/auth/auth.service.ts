@@ -1,9 +1,9 @@
 import { CryptoService } from "@common/crypto.service.js";
 import { CreateUserDto, SignInUserDto, User, UserResponseDto } from "@constant/user.constant.js";
 import { PasswordHasher } from "@nestjs/authentication";
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable, InternalServerErrorException, UnauthorizedException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { from, map, Observable, of, switchMap, tap } from "rxjs";
+import { catchError, from, map, Observable, of, switchMap, tap, throwError } from "rxjs";
 import { Repository } from "typeorm";
 
 
@@ -28,7 +28,15 @@ export class AuthService {
         switchMap((_user: User) =>
           from(this.userRepository.save(_user))
         ),
-        map((_userOrm: User) => this.toResponseDto(_userOrm))
+        map((_userOrm: User) => this.toResponseDto(_userOrm)),
+        catchError((error) => {
+          return throwError(
+            () =>
+              error instanceof Error
+                ? error
+                : new InternalServerErrorException('注册失败，请稍后重试'),
+          );
+        })
       )
   }
 

@@ -20,6 +20,7 @@ export class JwtAuthService extends JwtBearerProvider<User> {
    */
   protected async validate(claims: JwtClaims): Promise<User | null | undefined> {
     const userId = claims.sub;
+    console.log('validate_userId:', userId);
     if(userId) {
       const user =  await this.authService.findById(userId);
       if (!user) {

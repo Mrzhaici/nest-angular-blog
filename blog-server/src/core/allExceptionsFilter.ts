@@ -57,7 +57,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       };
 
       if (response?.message) {
-        const message = Array.isArray(response?.message) ? response?.message[0] : response?.message
+        let message = Array.isArray(response?.message) ? response?.message[0] : response?.message
+        if (message === 'Unauthorized') message = '请先登录';
         return { status, message };
       }
       return { status, message: response as string }
@@ -70,7 +71,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     // 获取其他不确定错误，后续完成
     else if ((exception instanceof QueryFailedError)) {
-      this.logger.error('全局异常过滤器: 未知错误:', exception.driverError, exception.message, 
+      this.logger.error('全局异常过滤器: 未知错误:', exception.driverError, exception.message,
         exception.name, exception.parameters, exception.query, exception.stack
       );
       return {

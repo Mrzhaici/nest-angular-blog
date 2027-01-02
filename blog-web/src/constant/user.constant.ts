@@ -5,7 +5,7 @@ export interface LoginUserModel {
   password: string,
 }
 
-export class UserResponseDto {
+export interface UserResponseDto {
   id: string;
   username: string;
   role: string;

@@ -6,8 +6,12 @@ import { AsideComponent } from "./aside/aside.component";
 @Component({
   selector: "blog-manage",
   template: `
-  <blog-manage-aside></blog-manage-aside>
-  <router-outlet />
+  <div class="flex flex-row bg-bg-primary">
+    <blog-manage-aside></blog-manage-aside>
+    <div class="p-7.5">
+      <router-outlet />
+    </div>
+  </div>
   `,
   imports: [
     RouterOutlet,
